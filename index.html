@@ -310,10 +310,10 @@ const cardc=(c,h)=>`<div class="card ${c}">${h}</div>`;
 const nameTag=i=>{const u=PUB[i]||{},x=tc(u.team);return `<span class="tag" style="font-size:14px;padding:3px 10px;${x?`background:${x.c};color:${x.f};border-color:${x.c}`:''}">${esc(u.name)}</span>`};
 function tug(){const b=board(),tm=teams(b).filter(x=>x.k!=='-'),tot=tm.reduce((a,x)=>a+x.pt,0);if(tm.length<2||!tot)return '';
   return `<div class="tug">${tm.map(x=>{const c=tc(x.k)||{c:'#999',f:'#000'};return `<div style="flex:${Math.max(x.pt,tot*.08)};background:${c.c};color:${c.f}"><b>${esc(x.k)}</b><span>${x.pt}pt</span></div>`}).join('')}</div>`}
-const x2b=q=>q.m>1?'<div class="x2b"><b>×2</b><span>ダブルチャンス！ ポイント2倍</span></div>':'';
+const x2b=q=>q.m>1?'<div class="x2b"><b>×2</b><span>ダブルチャンス！</span></div>':'';
 let X2K='';
 function x2intro(){const q=Q[S.q];if(!q||q.m<2||S.phase!=='open')return;const k=gid+'|'+S.q+'|'+S.openAt;if(k===X2K)return;X2K=k;if(now()-S.openAt>2500)return;
-  if(!RM){const o=document.createElement('div');o.id='x2o';o.innerHTML='<b>×2</b><span>ダブルチャンス！ ポイント2倍</span>';document.body.appendChild(o);setTimeout(()=>o.remove(),1900)}
+  if(!RM){const o=document.createElement('div');o.id='x2o';o.innerHTML='<b>×2</b><span>ダブルチャンス！</span>';document.body.appendChild(o);setTimeout(()=>o.remove(),1900)}
   burst(90);hap([40,60,40,60,80]);[392,523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.2,i*.09));tone(1568,1.2,'sawtooth',.06,.5)}
 function teamSplash(){const u=PUB[me],x=u&&tc(u.team);if(!x||RM)return;const o=document.createElement('div');o.id='ts';o.style.cssText=`--c:${x.c};--f:${x.f}`;
   o.innerHTML=`<small>${esc(u.name)} さんは</small><b style="font-size:min(${Math.min(28,60/Math.max(1,u.team.length))}vw,200px)">${esc(u.team)}</b><small>チームです！</small>`;o.onclick=()=>o.remove();document.body.appendChild(o);setTimeout(()=>o.remove(),2400);hap([30,40,30])}
